@@ -1,0 +1,159 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: dexa-wfh-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-dexa_root_password}
+      MYSQL_USER: ${DB_USERNAME:-dexa_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-dexa_password}
+      TZ: Asia/Jakarta
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-dexa_root_password}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+  auth-service:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        SERVICE: auth-service
+    container_name: dexa-auth-service
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DB_TYPE: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: ${DB_USERNAME:-dexa_user}
+      DB_PASSWORD: ${DB_PASSWORD:-dexa_password}
+      AUTH_DB_NAME: ${AUTH_DB_NAME:-dexa_auth}
+      DB_SYNCHRONIZE: "true"
+      JWT_SECRET: ${JWT_SECRET:-dexa-wfh-jwt-secret-2026}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-12h}
+      AUTH_SERVICE_PORT: 3001
+
+  employee-service:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        SERVICE: employee-service
+    container_name: dexa-employee-service
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DB_TYPE: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: ${DB_USERNAME:-dexa_user}
+      DB_PASSWORD: ${DB_PASSWORD:-dexa_password}
+      EMPLOYEE_DB_NAME: ${EMPLOYEE_DB_NAME:-dexa_employee}
+      DB_SYNCHRONIZE: "true"
+      EMPLOYEE_SERVICE_PORT: 3002
+
+  attendance-service:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        SERVICE: attendance-service
+    container_name: dexa-attendance-service
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DB_TYPE: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: ${DB_USERNAME:-dexa_user}
+      DB_PASSWORD: ${DB_PASSWORD:-dexa_password}
+      ATTENDANCE_DB_NAME: ${ATTENDANCE_DB_NAME:-dexa_attendance}
+      DB_SYNCHRONIZE: "true"
+      WORK_START_TIME: ${WORK_START_TIME:-09:00}
+      WORK_END_TIME: ${WORK_END_TIME:-17:00}
+      LATE_TOLERANCE_MINUTES: ${LATE_TOLERANCE_MINUTES:-0}
+      ATTENDANCE_TIMEZONE: ${ATTENDANCE_TIMEZONE:-Asia/Jakarta}
+      ATTENDANCE_SERVICE_PORT: 3003
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+      args:
+        SERVICE: api-gateway
+    container_name: dexa-api-gateway
+    restart: unless-stopped
+    depends_on:
+      - auth-service
+      - employee-service
+      - attendance-service
+    ports:
+      - "${API_GATEWAY_PORT:-3000}:3000"
+    volumes:
+      - ./uploads:/app/uploads
+    environment:
+      NODE_ENV: production
+      API_GATEWAY_PORT: 3000
+      AUTH_SERVICE_HOST: auth-service
+      AUTH_SERVICE_PORT: 3001
+      EMPLOYEE_SERVICE_HOST: employee-service
+      EMPLOYEE_SERVICE_PORT: 3002
+      ATTENDANCE_SERVICE_HOST: attendance-service
+      ATTENDANCE_SERVICE_PORT: 3003
+      UPLOAD_DIR: /app/uploads
+      MAX_FILE_SIZE_MB: ${MAX_FILE_SIZE_MB:-5}
+      CORS_ORIGIN: http://localhost:8080,http://localhost:5173
+
+  seeder:
+    build:
+      context: .
+      dockerfile: docker/seeder.Dockerfile
+    container_name: dexa-seeder
+    depends_on:
+      mysql:
+        condition: service_healthy
+      api-gateway:
+        condition: service_started
+    volumes:
+      - ./uploads:/app/uploads
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: ${DB_USERNAME:-dexa_user}
+      DB_PASSWORD: ${DB_PASSWORD:-dexa_password}
+      AUTH_DB_NAME: ${AUTH_DB_NAME:-dexa_auth}
+      EMPLOYEE_DB_NAME: ${EMPLOYEE_DB_NAME:-dexa_employee}
+      ATTENDANCE_DB_NAME: ${ATTENDANCE_DB_NAME:-dexa_attendance}
+      GATEWAY_HEALTH_URL: http://api-gateway:3000/api/v1/health
+      UPLOAD_DIR: /app/uploads
+    restart: "no"
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    container_name: dexa-web
+    restart: unless-stopped
+    depends_on:
+      - api-gateway
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql_data:

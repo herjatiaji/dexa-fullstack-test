@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: dexa-wfh-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-dexa_root_password}
+      MYSQL_USER: ${DB_USERNAME:-dexa_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-dexa_password}
+      TZ: Asia/Jakarta
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_dev_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-dexa_root_password}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+
+volumes:
+  mysql_dev_data:

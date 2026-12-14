@@ -1,0 +1,14 @@
+{
+  "name": "@dexa/shared",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@nestjs/microservices": "^11.0.12",
+    "@nestjs/typeorm": "^11.0.0",
+    "typeorm": "^0.3.20"
+  }
+}

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Uploads (keep .gitkeep and sample seed files)
+uploads/*
+!uploads/.gitkeep
+!uploads/samples/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Coverage & Tests
+coverage/
+**/coverage/
+
+# MediaPipe WASM binaries (copied automatically from node_modules on dev/build)
+apps/web/public/mediapipe/wasm/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

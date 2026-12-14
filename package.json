@@ -1,0 +1,36 @@
+{
+  "name": "dexa-wfh-attendance",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dexa Group Fullstack Developer Technical Test - WFH Attendance & HRD Employee Monitoring System (NestJS Microservices + MySQL + React)",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace=@dexa/shared",
+    "build:backend": "npm run build:shared && npm run build --workspace=@dexa/auth-service && npm run build --workspace=@dexa/employee-service && npm run build --workspace=@dexa/attendance-service && npm run build --workspace=@dexa/api-gateway",
+    "build:web": "npm run build --workspace=@dexa/web",
+    "build": "npm run build:backend && npm run build:web",
+    "dev:db": "docker compose -f docker-compose.dev.yml up -d",
+    "dev:backend": "concurrently -n AUTH,EMP,ATT,GW -c cyan,green,yellow,magenta \"npm run start:dev --workspace=@dexa/auth-service\" \"npm run start:dev --workspace=@dexa/employee-service\" \"npm run start:dev --workspace=@dexa/attendance-service\" \"npm run start:dev --workspace=@dexa/api-gateway\"",
+    "dev:web": "npm run dev --workspace=@dexa/web",
+    "dev": "concurrently -n AUTH,EMP,ATT,GW,WEB -c cyan,green,yellow,magenta,blue \"npm run start:dev --workspace=@dexa/auth-service\" \"npm run start:dev --workspace=@dexa/employee-service\" \"npm run start:dev --workspace=@dexa/attendance-service\" \"npm run start:dev --workspace=@dexa/api-gateway\" \"npm run dev --workspace=@dexa/web\"",
+    "seed": "ts-node -P scripts/tsconfig.json --transpile-only scripts/seed.ts",
+    "test": "npm run test --workspace=@dexa/auth-service && npm run test --workspace=@dexa/employee-service && npm run test --workspace=@dexa/attendance-service && npm run test --workspace=@dexa/api-gateway",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "concurrently": "^9.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.2"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "mysql2": "^3.11.5"
+  }
+}

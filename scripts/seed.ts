@@ -43,7 +43,7 @@ async function waitForGatewayHealth() {
   throw new Error('Timed out waiting for microservices to become ready');
 }
 
-function ensureSampleImages() {
+function getSamplePhotoByEmail(): Map<string, string> {
   const uploadRoot = process.env.UPLOAD_DIR
     ? path.isAbsolute(process.env.UPLOAD_DIR)
       ? process.env.UPLOAD_DIR
@@ -53,39 +53,16 @@ function ensureSampleImages() {
   const sampleDir = path.join(uploadRoot, 'samples');
   fs.mkdirSync(sampleDir, { recursive: true });
 
-  const palettes = [
-    { file: 'wfh-desk-1.svg', accent: '#0f4c81', label: 'WFH Setup - Ruang Kerja Rumah' },
-    { file: 'wfh-desk-2.svg', accent: '#0d9488', label: 'WFH Setup - Meja Kerja Pribadi' },
-    { file: 'wfh-desk-3.svg', accent: '#334155', label: 'WFH Setup - Home Office' },
-    { file: 'wfh-desk-4.svg', accent: '#1d4ed8', label: 'WFH Setup - Remote Workspace' },
+  const entries: Array<[string, string]> = [
+    ['employee1@dexagroup.com', '/uploads/samples/wfh-employee-1.jpg'],
+    ['employee2@dexagroup.com', '/uploads/samples/wfh-employee-2.jpg'],
+    ['employee3@dexagroup.com', '/uploads/samples/wfh-employee-3.jpg'],
+    ['employee4@dexagroup.com', '/uploads/samples/wfh-employee-4.jpg'],
+    ['employee5@dexagroup.com', '/uploads/samples/wfh-employee-5.jpg'],
+    ['employee6@dexagroup.com', '/uploads/samples/wfh-employee-6.jpg'],
   ];
 
-  for (const item of palettes) {
-    const filePath = path.join(sampleDir, item.file);
-    if (fs.existsSync(filePath)) continue;
-
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
-  <rect width="800" height="520" fill="#f1f5f9"/>
-  <rect x="40" y="36" width="720" height="448" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-  <rect x="210" y="105" width="380" height="225" rx="10" fill="#0f172a"/>
-  <rect x="224" y="119" width="352" height="197" rx="4" fill="#e2e8f0"/>
-  <rect x="242" y="138" width="120" height="16" rx="4" fill="${item.accent}"/>
-  <rect x="242" y="168" width="316" height="12" rx="3" fill="#94a3b8"/>
-  <rect x="242" y="190" width="270" height="12" rx="3" fill="#cbd5e1"/>
-  <rect x="242" y="216" width="148" height="74" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="406" y="216" width="152" height="74" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-  <rect x="372" y="330" width="56" height="28" fill="#475569"/>
-  <rect x="318" y="358" width="164" height="12" rx="6" fill="#334155"/>
-  <rect x="110" y="370" width="580" height="18" rx="6" fill="#cbd5e1"/>
-  <circle cx="645" cy="340" r="24" fill="${item.accent}" opacity="0.18"/>
-  <rect x="631" y="324" width="28" height="32" rx="4" fill="${item.accent}"/>
-  <text x="400" y="428" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#1e293b">${item.label}</text>
-  <text x="400" y="454" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#64748b">Dexa Group - Sample WFH Verification Photo</text>
-</svg>`;
-    fs.writeFileSync(filePath, svg, 'utf8');
-  }
-
-  return palettes.map((p) => `/uploads/samples/${p.file}`);
+  return new Map(entries);
 }
 
 function getJakartaDateOffset(daysAgo: number): string {
@@ -107,7 +84,7 @@ function makeJakartaTimestamp(dateStr: string, hour: number, minute: number): Da
 
 async function seed() {
   await waitForGatewayHealth();
-  const samplePhotos = ensureSampleImages();
+  const samplePhotoByEmail = getSamplePhotoByEmail();
 
   const authConn = await mysql.createConnection({ ...DB_CONFIG, database: AUTH_DB });
   const empConn = await mysql.createConnection({ ...DB_CONFIG, database: EMPLOYEE_DB });
@@ -300,7 +277,7 @@ async function seed() {
 
     for (let idx = 0; idx < employeesOnly.length; idx++) {
       const emp = employeesOnly[idx];
-      const photo = samplePhotos[idx % samplePhotos.length];
+      const photo = samplePhotoByEmail.get(emp.email) ?? '/uploads/samples/wfh-employee-1.jpg';
 
       for (let daysAgo = 1; daysAgo <= 5; daysAgo++) {
         const dateStr = getJakartaDateOffset(daysAgo);
@@ -382,7 +359,7 @@ async function seed() {
           emp.deptName,
           todayStr,
           checkInTime,
-          samplePhotos[i % samplePhotos.length],
+          samplePhotoByEmail.get(emp.email) ?? '/uploads/samples/wfh-employee-1.jpg',
           cfg.note,
           cfg.isLate ? 1 : 0,
           cfg.isLate ? 'LATE' : 'PRESENT',

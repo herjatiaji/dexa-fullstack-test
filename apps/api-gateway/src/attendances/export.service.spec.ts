@@ -16,7 +16,7 @@ describe('AttendanceExportService', () => {
       workDurationMinutes: 510,
       checkInNotes: 'Sprint task, review PR',
       checkOutNotes: 'Selesai',
-      checkInPhotoUrl: '/uploads/samples/wfh-desk-1.svg',
+      checkInPhotoUrl: '/uploads/samples/wfh-employee-1.jpg',
     },
   ];
 

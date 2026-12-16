@@ -59,19 +59,19 @@ export const LoginPage: React.FC = () => {
             <div className="grid grid-cols-1 gap-2">
               <button
                 type="button"
-                onClick={() => fillDemo('budi.santoso@dexagroup.com')}
+                onClick={() => fillDemo('employee1@dexagroup.com')}
                 className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left transition-colors hover:border-brand-500 hover:bg-brand-50/40"
               >
-                <p className="text-xs font-semibold text-slate-800">Karyawan</p>
-                <p className="truncate text-[11px] text-slate-500">budi.santoso@dexagroup.com</p>
+                <p className="text-xs font-semibold text-slate-800">Employee1</p>
+                <p className="truncate text-[11px] text-slate-500">employee1@dexagroup.com</p>
               </button>
               <button
                 type="button"
-                onClick={() => fillDemo('hrd@dexagroup.com')}
+                onClick={() => fillDemo('hr1@dexagroup.com')}
                 className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-left transition-colors hover:border-brand-500 hover:bg-brand-50/40"
               >
-                <p className="text-xs font-semibold text-slate-800">Admin HRD</p>
-                <p className="truncate text-[11px] text-slate-500">hrd@dexagroup.com</p>
+                <p className="text-xs font-semibold text-slate-800">HR1 (Admin HRD)</p>
+                <p className="truncate text-[11px] text-slate-500">hr1@dexagroup.com</p>
               </button>
             </div>
           </div>
@@ -134,19 +134,19 @@ export const LoginPage: React.FC = () => {
             <div className="mt-2 grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => fillDemo('budi.santoso@dexagroup.com')}
+                onClick={() => fillDemo('employee1@dexagroup.com')}
                 className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left transition-colors hover:border-brand-500 hover:bg-brand-50/40"
               >
-                <p className="text-xs font-semibold text-slate-800">Karyawan</p>
-                <p className="truncate text-[11px] text-slate-500">budi.santoso@dexagroup.com</p>
+                <p className="text-xs font-semibold text-slate-800">Employee1</p>
+                <p className="truncate text-[11px] text-slate-500">employee1@dexagroup.com</p>
               </button>
               <button
                 type="button"
-                onClick={() => fillDemo('hrd@dexagroup.com')}
+                onClick={() => fillDemo('hr1@dexagroup.com')}
                 className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-left transition-colors hover:border-brand-500 hover:bg-brand-50/40"
               >
-                <p className="text-xs font-semibold text-slate-800">Admin HRD</p>
-                <p className="truncate text-[11px] text-slate-500">hrd@dexagroup.com</p>
+                <p className="text-xs font-semibold text-slate-800">HR1 (Admin HRD)</p>
+                <p className="truncate text-[11px] text-slate-500">hr1@dexagroup.com</p>
               </button>
             </div>
           </div>

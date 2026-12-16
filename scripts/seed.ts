@@ -147,8 +147,8 @@ async function seed() {
     const people = [
       {
         code: 'DX-2026-001',
-        fullName: 'Ratna Kusuma',
-        email: 'hrd@dexagroup.com',
+        fullName: 'HR1',
+        email: 'hr1@dexagroup.com',
         phone: '081190001001',
         deptCode: 'HRD',
         position: 'HR Operations Manager',
@@ -157,8 +157,8 @@ async function seed() {
       },
       {
         code: 'DX-2026-002',
-        fullName: 'Budi Santoso',
-        email: 'budi.santoso@dexagroup.com',
+        fullName: 'Employee1',
+        email: 'employee1@dexagroup.com',
         phone: '081280001002',
         deptCode: 'ENG',
         position: 'Senior Software Engineer',
@@ -167,8 +167,8 @@ async function seed() {
       },
       {
         code: 'DX-2026-003',
-        fullName: 'Siti Rahmawati',
-        email: 'siti.rahma@dexagroup.com',
+        fullName: 'Employee2',
+        email: 'employee2@dexagroup.com',
         phone: '081280001003',
         deptCode: 'ENG',
         position: 'Product Designer',
@@ -177,8 +177,8 @@ async function seed() {
       },
       {
         code: 'DX-2026-004',
-        fullName: 'Andi Wijaya',
-        email: 'andi.wijaya@dexagroup.com',
+        fullName: 'Employee3',
+        email: 'employee3@dexagroup.com',
         phone: '081280001004',
         deptCode: 'FIN',
         position: 'Financial Analyst',
@@ -187,8 +187,8 @@ async function seed() {
       },
       {
         code: 'DX-2026-005',
-        fullName: 'Dewi Lestari',
-        email: 'dewi.lestari@dexagroup.com',
+        fullName: 'Employee4',
+        email: 'employee4@dexagroup.com',
         phone: '081280001005',
         deptCode: 'OPS',
         position: 'Supply Chain Specialist',
@@ -197,8 +197,8 @@ async function seed() {
       },
       {
         code: 'DX-2026-006',
-        fullName: 'Fajar Pratama',
-        email: 'fajar.pratama@dexagroup.com',
+        fullName: 'Employee5',
+        email: 'employee5@dexagroup.com',
         phone: '081280001006',
         deptCode: 'MKT',
         position: 'Digital Marketing Lead',
@@ -207,8 +207,8 @@ async function seed() {
       },
       {
         code: 'DX-2026-007',
-        fullName: 'Nadia Putri',
-        email: 'nadia.putri@dexagroup.com',
+        fullName: 'Employee6',
+        email: 'employee6@dexagroup.com',
         phone: '081280001007',
         deptCode: 'ENG',
         position: 'QA Engineer',
@@ -283,11 +283,11 @@ async function seed() {
     await attConn.execute(
       `INSERT IGNORE INTO work_schedule_settings
         (id, work_start_time, work_end_time, late_tolerance_minutes, timezone, updated_by)
-       VALUES (1, '09:00', '17:00', 0, 'Asia/Jakarta', 'hrd@dexagroup.com')`,
+       VALUES (1, '09:00', '17:00', 0, 'Asia/Jakarta', 'hr1@dexagroup.com')`,
     );
 
     // 4. Seed realistic past 5 days + partial today records
-    // Leave Budi Santoso & Nadia Putri unchecked-in today so reviewers can test live check-in right away.
+    // Leave Employee1 & Employee6 unchecked-in today so reviewers can test live check-in right away.
     const employeesOnly = seededEmployees.filter((e) => e.role === 'EMPLOYEE');
 
     const notesPool = [
@@ -348,13 +348,13 @@ async function seed() {
       }
     }
 
-    // Seed today's records for 4 employees (Siti, Andi, Dewi, Fajar)
+    // Seed today's records for 4 employees (Employee2, Employee3, Employee4, Employee5)
     const todayStr = getJakartaDateOffset(0);
     const todaySeeds = [
-      { email: 'siti.rahma@dexagroup.com', hour: 8, minute: 41, isLate: false, note: 'Desain komponen antarmuka portal karyawan' },
-      { email: 'andi.wijaya@dexagroup.com', hour: 8, minute: 53, isLate: false, note: 'Rekonsiliasi laporan biaya operasional' },
-      { email: 'dewi.lestari@dexagroup.com', hour: 9, minute: 18, isLate: true, note: 'Update jadwal pengiriman distribusi regional' },
-      { email: 'fajar.pratama@dexagroup.com', hour: 8, minute: 36, isLate: false, note: 'Evaluasi performa iklan mingguan' },
+      { email: 'employee2@dexagroup.com', hour: 8, minute: 41, isLate: false, note: 'Desain komponen antarmuka portal karyawan' },
+      { email: 'employee3@dexagroup.com', hour: 8, minute: 53, isLate: false, note: 'Rekonsiliasi laporan biaya operasional' },
+      { email: 'employee4@dexagroup.com', hour: 9, minute: 18, isLate: true, note: 'Update jadwal pengiriman distribusi regional' },
+      { email: 'employee5@dexagroup.com', hour: 8, minute: 36, isLate: false, note: 'Evaluasi performa iklan mingguan' },
     ];
 
     for (let i = 0; i < todaySeeds.length; i++) {
@@ -391,8 +391,8 @@ async function seed() {
     }
 
     console.log('Seed completed.');
-    console.log('Demo HR Admin : hrd@dexagroup.com / Password123!');
-    console.log('Demo Employee : budi.santoso@dexagroup.com / Password123!');
+    console.log('Demo HR Admin : hr1@dexagroup.com / Password123!');
+    console.log('Demo Employee : employee1@dexagroup.com / Password123!');
   } finally {
     await authConn.end();
     await empConn.end();

@@ -32,7 +32,7 @@ describe('AuthService', () => {
     const hash = await bcrypt.hash('Password123!', 4);
     const mockUser = {
       id: 'user-1',
-      email: 'budi@dexagroup.com',
+      email: 'employee1@dexagroup.com',
       passwordHash: hash,
       role: Role.EMPLOYEE,
       employeeId: 'emp-1',
@@ -45,12 +45,12 @@ describe('AuthService', () => {
     userRepo.save.mockResolvedValue(mockUser);
 
     const result = await service.login({
-      email: 'BUDI@dexagroup.com',
+      email: 'EMPLOYEE1@dexagroup.com',
       password: 'Password123!',
     });
 
     expect(result.accessToken).toBe('signed-jwt-token');
-    expect(result.user.email).toBe('budi@dexagroup.com');
+    expect(result.user.email).toBe('employee1@dexagroup.com');
     expect((result.user as any).passwordHash).toBeUndefined();
   });
 
@@ -74,7 +74,7 @@ describe('AuthService', () => {
     const hash = await bcrypt.hash('Password123!', 4);
     userRepo.findOne.mockResolvedValue({
       id: 'user-1',
-      email: 'budi@dexagroup.com',
+      email: 'employee1@dexagroup.com',
       passwordHash: hash,
       role: Role.EMPLOYEE,
       employeeId: 'emp-1',
@@ -82,7 +82,7 @@ describe('AuthService', () => {
     });
 
     await expect(
-      service.login({ email: 'budi@dexagroup.com', password: 'WrongPassword!' }),
+      service.login({ email: 'employee1@dexagroup.com', password: 'WrongPassword!' }),
     ).rejects.toThrow(RpcException);
   });
 

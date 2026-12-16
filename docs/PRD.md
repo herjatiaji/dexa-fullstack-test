@@ -383,8 +383,8 @@ Dibangun secara modular dan strongly-typed menggunakan TypeScript untuk menunjuk
    - **Satu perintah Docker**: `docker compose up --build` menjalankan MySQL 8, 3 Microservices, API Gateway, Seeder otomatis (atau via `npm run seed`), dan Frontend React (Nginx).
    - **Data Demo Siap Pakai (Idempotent Seed)**:
      - 5 Departemen (`Engineering`, `Human Resources`, `Finance`, `Operations`, `Marketing`).
-     - 1 Akun Admin HRD (`hrd@dexagroup.com` / `Password123!`).
-     - 6 Akun Karyawan aktif (mis. `budi.santoso@dexagroup.com` / `Password123!`, dll.) beserta riwayat absensi beberapa hari terakhir lengkap dengan gambar contoh bukti WFH agar dashboard HRD langsung terisi saat dibuka pertama kali.
+     - 1 Akun Admin HRD (`hr1@dexagroup.com` / `Password123!`).
+     - 6 Akun Karyawan aktif (`employee1@dexagroup.com` – `employee6@dexagroup.com` / `Password123!`) beserta riwayat absensi beberapa hari terakhir lengkap dengan gambar contoh bukti WFH agar dashboard HRD langsung terisi saat dibuka pertama kali.
 3. **Testing & Dokumentasi**:
    - Automated unit tests (Jest) untuk logika inti di `auth-service`, `employee-service`, `attendance-service`, dan `api-gateway`.
    - `README.md` lengkap berisi arsitektur, ERD, langkah instalasi (Docker & lokal), akun demo, daftar custom component, serta koleksi Postman (`docs/postman_collection.json`).

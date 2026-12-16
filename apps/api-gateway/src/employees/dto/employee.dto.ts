@@ -39,12 +39,12 @@ export class CreateEmployeeDto {
   @MaxLength(30)
   employeeCode: string;
 
-  @ApiProperty({ example: 'Siti Rahmawati' })
+  @ApiProperty({ example: 'Employee2' })
   @IsString()
   @MaxLength(150)
   fullName: string;
 
-  @ApiProperty({ example: 'siti.rahmawati@dexagroup.com' })
+  @ApiProperty({ example: 'employee2@dexagroup.com' })
   @IsEmail({}, { message: 'Format email tidak valid' })
   email: string;
 
@@ -96,13 +96,13 @@ export class UpdateEmployeeDto {
   @MaxLength(30)
   employeeCode?: string;
 
-  @ApiPropertyOptional({ example: 'Siti Rahmawati' })
+  @ApiPropertyOptional({ example: 'Employee2' })
   @IsOptional()
   @IsString()
   @MaxLength(150)
   fullName?: string;
 
-  @ApiPropertyOptional({ example: 'siti.rahmawati@dexagroup.com' })
+  @ApiPropertyOptional({ example: 'employee2@dexagroup.com' })
   @IsOptional()
   @IsEmail()
   email?: string;

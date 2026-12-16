@@ -128,10 +128,10 @@ All seeded accounts use password: `Password123!`
 
 | Role | Name | Email | Note |
 | :--- | :--- | :--- | :--- |
-| `HR_ADMIN` | Ratna Kusuma | `hrd@dexagroup.com` | Dashboard, Monitoring (View-Only), Master Karyawan CRUD |
-| `EMPLOYEE` | Budi Santoso | `budi.santoso@dexagroup.com` | Ready for live Check-In today (has past 5 days history) |
-| `EMPLOYEE` | Siti Rahmawati | `siti.rahma@dexagroup.com` | Already checked in today (ready to test Check-Out) |
-| `EMPLOYEE` | Nadia Putri | `nadia.putri@dexagroup.com` | Ready for live Check-In today |
+| `HR_ADMIN` | HR1 | `hr1@dexagroup.com` | Dashboard, Monitoring (View-Only), Master Karyawan CRUD |
+| `EMPLOYEE` | Employee1 | `employee1@dexagroup.com` | Ready for live Check-In today (has past 5 days history) |
+| `EMPLOYEE` | Employee2 | `employee2@dexagroup.com` | Already checked in today (ready to test Check-Out) |
+| `EMPLOYEE` | Employee6 | `employee6@dexagroup.com` | Ready for live Check-In today |
 
 ---
 

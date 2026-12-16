@@ -38,13 +38,13 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"hrd@dexagroup.com\",\n  \"password\": \"Password123!\"\n}"
+              "raw": "{\n  \"email\": \"hr1@dexagroup.com\",\n  \"password\": \"Password123!\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }
         },
         {
-          "name": "Login Employee (Budi)",
+          "name": "Login Employee (Employee1)",
           "event": [
             {
               "listen": "test",
@@ -61,7 +61,7 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"email\": \"budi.santoso@dexagroup.com\",\n  \"password\": \"Password123!\"\n}"
+              "raw": "{\n  \"email\": \"employee1@dexagroup.com\",\n  \"password\": \"Password123!\"\n}"
             },
             "url": "{{baseUrl}}/auth/login"
           }

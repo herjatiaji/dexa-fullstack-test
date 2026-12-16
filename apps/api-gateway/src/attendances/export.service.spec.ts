@@ -7,7 +7,7 @@ describe('AttendanceExportService', () => {
     {
       attendanceDate: '2026-12-14',
       employeeCode: 'DX-2026-002',
-      employeeName: 'Budi Santoso',
+      employeeName: 'Employee1',
       departmentName: 'Engineering',
       checkInTime: '2026-12-14T01:45:00.000Z',
       checkOutTime: '2026-12-14T10:15:00.000Z',

@@ -47,7 +47,7 @@ describe('AttendanceService', () => {
     const record = await service.checkIn({
       employeeId: 'emp-1',
       employeeCode: 'DX-2026-002',
-      employeeName: 'Budi Santoso',
+      employeeName: 'Employee1',
       departmentName: 'Engineering',
       photoUrl: '/uploads/attendance/test.jpg',
     });
@@ -72,7 +72,7 @@ describe('AttendanceService', () => {
     const record = await service.checkIn({
       employeeId: 'emp-1',
       employeeCode: 'DX-2026-002',
-      employeeName: 'Budi Santoso',
+      employeeName: 'Employee1',
       departmentName: 'Engineering',
       photoUrl: '/uploads/attendance/test.jpg',
     });
@@ -95,7 +95,7 @@ describe('AttendanceService', () => {
       service.checkIn({
         employeeId: 'emp-1',
         employeeCode: 'DX-2026-002',
-        employeeName: 'Budi Santoso',
+        employeeName: 'Employee1',
         departmentName: 'Engineering',
         photoUrl: '/uploads/attendance/test.jpg',
       }),
